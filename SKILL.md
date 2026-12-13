@@ -42,3 +42,13 @@ Script paths in this skill and its `references/` are relative to the directory t
 1. Parse subcommand from `$ARGUMENTS` (first word)
 2. Load corresponding `references/{subcommand}.md`
 3. Execute with remaining arguments
+
+## Verification (required)
+
+After creating the deck, render/open the HTML and screenshot every slide: charts must actually draw (Chart.js loaded, data present), no text may overflow its slide or overlap another element, and the layout must hold at the deck's target size. Fix and re-render failing slides before delivering. Chart data invented for a mock is placeholder data — label it as such on the slide or in the delivery note.
+
+## House adaptation — how lugas works
+
+- **A deck is done from its render, not its HTML.** Screenshot every slide after creation (see Verification above): charts drawn, no overflow, no overlaps. Failing slides are fixed and re-rendered before delivery.
+- Pull brand tokens from the project's `docs/brand-guidelines.md` or `assets/design-tokens.json` when they exist (via the `brand`/`design-system` skills) instead of inventing a palette; invented chart data is labelled placeholder.
+- Execute the `create` flow end-to-end without confirmation rounds; deliver the deck by path in the same message, report briefly in casual Indonesian (slide count, what was verified).
